@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anxt AI Ultimate Pro | Premium Dashboard</title>
+
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <!-- Premium CSS -->
+  <style>
+    :root {
+      --primary: #7c3aed;
+      --primary-light: #8b5cf6;
+      --primary-dark: #5b21b6;
+      --secondary: #0ea5e9;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --dark: #0f172a;
+      --darker: #020617;
+      --light: #f8fafc;
+      --card-bg: rgba(30, 41, 59, 0.7);
+      --card-border: rgba(99, 102, 241, 0.2);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --neon-glow: 0 0 20px rgba(124, 58, 237, 0.5);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, var(--darker), var(--dark));
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(124, 58, 237, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(14, 165, 233, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(245, 158, 11, 0.05) 0%, transparent 50%);
+      z-index: -1;
+    }
+
+    .grid-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: -1;
+      opacity: 0.3;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Header Styles */
+    .premium-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: var(--neon-glow);
+    }
+
+    .logo-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(16, 185, 129, 0.1);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+      animation: pulse 2s infinite;
+    }
+
+    /* Main Dashboard Grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Premium Card Styles */
+    .premium-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .premium-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(14, 165, 233, 0.1));
+      opacity: 0;
+      transition: var(--transition);
+      z-index: -1;
+    }
+
+    .premium-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .premium-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(124, 58, 237, 0.2);
+      color: var(--primary);
+    }
+
+    /* Period & Timer Card */
+    .period-display {
+      background: rgba(15, 23, 42, 0.5);
+      padding: 1rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .period-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .timer-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--primary);
+      text-shadow: 0 0 10px rgba(124, 58, 237, 0.5);
+      margin: 1.5rem 0;
+    }
+
+    .progress-container {
+      margin-top: 1.5rem;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 4px;
+      width: 0;
+      transition: width 0.5s ease;
+    }
+
+    /* Prediction Card */
+    .prediction-result {
+      text-align: center;
+      padding: 2rem 1rem;
+      margin: 1.5rem 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(14, 165, 233, 0.1));
+      border: 1px solid rgba(124, 58, 237, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .prediction-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .confidence-container {
+      margin-top: 1.5rem;
+    }
+
+    .confidence-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    /* History Card */
+    .history-container {
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+
+    .history-container::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .history-container::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+    }
+
+    .history-container::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 10px;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 10px;
+      border-left: 4px solid var(--primary);
+      transition: var(--transition);
+    }
+
+    .history-item:hover {
+      background: rgba(30, 41, 59, 0.8);
+      transform: translateX(5px);
+    }
+
+    .history-prediction {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .prediction-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .prediction-big {
+      background: rgba(124, 58, 237, 0.2);
+      color: var(--primary);
+    }
+
+    .prediction-small {
+      background: rgba(14, 165, 233, 0.2);
+      color: var(--secondary);
+    }
+
+    .history-confidence {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+    }
+
+    .history-time {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .stat-value {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0.5rem 0;
+    }
+
+    .stat-big {
+      color: var(--primary);
+    }
+
+    .stat-small {
+      color: var(--secondary);
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Button Styles */
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .premium-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .premium-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: 0.5s;
+    }
+
+    .premium-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(124, 58, 237, 0.6);
+    }
+
+    .premium-button:hover::before {
+      left: 100%;
+    }
+
+    .premium-button.secondary {
+      background: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      box-shadow: none;
+    }
+
+    .premium-button.secondary:hover {
+      background: rgba(124, 58, 237, 0.1);
+    }
+
+    /* Footer */
+    .premium-footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding: 2rem 0 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .footer-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-link:hover {
+      color: var(--primary);
+    }
+
+    /* Animations */
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .premium-header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+      
+      .button-group {
+        flex-direction: column;
+      }
+      
+      .premium-button {
+        width: 100%;
+      }
+      
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 10px;
+      }
+      
+      .premium-card {
+        padding: 1rem;
+      }
+      
+      .timer-display {
+        font-size: 1.5rem;
+      }
+      
+      .prediction-text {
+        font-size: 2rem;
+      }
+      
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Elements -->
+  <div class="grid-overlay"></div>
+
+  <!-- Main Container -->
+  <div class="container">
+    <!-- Premium Header -->
+    <header class="premium-header fade-in">
+      <div class="logo-container">
+        <div class="logo">
+          <i class="fas fa-brain"></i>
+        </div>
+        <div class="logo-text">ANXT AI ULTIMATE</div>
+      </div>
+      <div class="status-indicator">
+        <div class="status-dot"></div>
+        <span>SYSTEM OPTIMAL</span>
+      </div>
+    </header>
+
+    <!-- Dashboard Grid -->
+    <div class="dashboard-grid">
+      <!-- Period & Timer Card -->
+      <div class="premium-card fade-in">
+        <div class="card-header">
+          <h2 class="card-title">
+            <div class="card-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            CURRENT PERIOD
+          </h2>
+        </div>
+        <div class="period-display">
+          <div class="period-number" id="period">LOADING...</div>
+          <div>Next prediction in:</div>
+        </div>
+        <div class="timer-display" id="timer">00:00</div>
+        <div class="progress-container">
+          <div class="progress-label">
+            <span>Period Start</span>
+            <span>Period End</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="periodProgress"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prediction Card -->
+      <div class="premium-card fade-in">
+        <div class="card-header">
+          <h2 class="card-title">
+            <div class="card-icon">
+              <i class="fas fa-crystal-ball"></i>
+            </div>
+            AI PREDICTION
+          </h2>
+        </div>
+        <div class="prediction-result">
+          <div class="prediction-text" id="prediction">ANALYZING...</div>
+          <div>Next Period Forecast</div>
+        </div>
+        <div class="confidence-container">
+          <div class="confidence-value" id="chance">AI CONFIDENCE: CALCULATING...</div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="confidenceLevel"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- History Card -->
+      <div class="premium-card fade-in">
+        <div class="card-header">
+          <h2 class="card-title">
+            <div class="card-icon">
+              <i class="fas fa-history"></i>
+            </div>
+            PREDICTION HISTORY
+          </h2>
+        </div>
+        <div class="history-container" id="historyList">
+          <!-- History items will be dynamically added here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-grid fade-in">
+      <div class="stat-card">
+        <div class="stat-label">TOTAL PREDICTIONS</div>
+        <div class="stat-value" id="totalPredictions">0</div>
+        <div class="stat-label">This Session</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">ACCURACY RATE</div>
+        <div class="stat-value" id="accuracyRate">0%</div>
+        <div class="stat-label">Overall Performance</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">BIG PREDICTIONS</div>
+        <div class="stat-value stat-big" id="bigPredictions">0</div>
+        <div class="stat-label">Current Session</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">SMALL PREDICTIONS</div>
+        <div class="stat-value stat-small" id="smallPredictions">0</div>
+        <div class="stat-label">Current Session</div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="button-group">
+      <button class="premium-button" onclick="refreshData()">
+        <i class="fas fa-sync-alt"></i> REFRESH DATA
+      </button>
+      <button class="premium-button secondary" onclick="showPremiumFeatures()">
+        <i class="fas fa-crown"></i> PREMIUM FEATURES
+      </button>
+      <button class="premium-button secondary" onclick="exportData()">
+        <i class="fas fa-download"></i> EXPORT DATA
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="premium-footer fade-in">
+      <p>© 2023 ANXT AI ULTIMATE | POWERED BY QUANTUM PREDICTION ENGINE</p>
+      <p>v3.1.0 | SYSTEM OPTIMAL</p>
+      <div class="footer-links">
+        <a href="#" class="footer-link">Privacy Policy</a>
+        <a href="#" class="footer-link">Terms of Service</a>
+        <a href="#" class="footer-link">Support</a>
+        <a href="#" class="footer-link">Documentation</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // Initialize dashboard
+    document.addEventListener('DOMContentLoaded', function() {
+      initializeDashboard();
+    });
+
+    // Dashboard data and functionality
+    const predictionSequence = ["BIG", "SMALL"];
+    let lastPeriod = null;
+    let historyItems = [];
+    let stats = {
+      totalPredictions: 0,
+      accuratePredictions: 0,
+      bigPredictions: 0,
+      smallPredictions: 0
+    };
+
+    function initializeDashboard() {
+      updatePeriodAndTimer();
+      setInterval(updatePeriodAndTimer, 1000);
+      
+      // Initialize with some demo history
+      setTimeout(() => {
+        for (let i = 0; i < 5; i++) {
+          generateDemoHistoryItem();
+        }
+        updateStats();
+      }, 2000);
+    }
+
+    function updatePeriodAndTimer() {
+      const now = new Date();
+      const seconds = now.getUTCSeconds();
+      const remainingSeconds = 60 - seconds;
+      const totalMinutes = now.getUTCHours() * 60 + now.getUTCMinutes();
+      
+      const periodNumber = `${now.getUTCFullYear()}${(now.getUTCMonth() + 1).toString().padStart(2, '0')}${now.getUTCDate().toString().padStart(2, '0')}1000${(10001 + totalMinutes)}`;
+      document.getElementById("period").textContent = periodNumber;
+      document.getElementById("timer").textContent = `00:${remainingSeconds.toString().padStart(2, '0')}`;
+      
+      // Update progress bar
+      const progressPercent = (seconds / 60) * 100;
+      document.getElementById("periodProgress").style.width = `${progressPercent}%`;
+      
+      if (lastPeriod !== periodNumber) {
+        lastPeriod = periodNumber;
+        document.getElementById("prediction").textContent = "ANALYZING...";
+        document.getElementById("confidenceLevel").style.width = `0%`;
+        document.getElementById("chance").textContent = "AI CONFIDENCE: CALCULATING...";
+        
+        setTimeout(() => { 
+          generatePrediction(periodNumber); 
+        }, 3000);
+      }
+    }
+
+    function generatePrediction(periodNumber) {
+      const prediction = predictionSequence[Math.floor(Math.random() * predictionSequence.length)];
+      const randomChance = Math.floor(Math.random() * (95 - 70 + 1)) + 70;
+      
+      document.getElementById("prediction").textContent = prediction;
+      document.getElementById("confidenceLevel").style.width = `${randomChance}%`;
+      document.getElementById("chance").textContent = `AI CONFIDENCE: ${randomChance}%`;
+      
+      // Add to history
+      const isAccurate = Math.random() > 0.25; // 75% accuracy for demo
+      addHistoryItem(prediction, randomChance, isAccurate);
+      
+      // Update stats
+      updateStats();
+    }
+
+    function addHistoryItem(prediction, confidence, isAccurate) {
+      const historyItem = {
+        prediction,
+        confidence,
+        isAccurate,
+        timestamp: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+      };
+      
+      historyItems.unshift(historyItem);
+      if (historyItems.length > 8) historyItems.pop();
+      
+      // Update stats
+      stats.totalPredictions++;
+      if (isAccurate) stats.accuratePredictions++;
+      if (prediction === "BIG") stats.bigPredictions++;
+      if (prediction === "SMALL") stats.smallPredictions++;
+      
+      updateHistoryList();
+    }
+
+    function generateDemoHistoryItem() {
+      const prediction = predictionSequence[Math.floor(Math.random() * predictionSequence.length)];
+      const randomChance = Math.floor(Math.random() * (95 - 70 + 1)) + 70;
+      const isAccurate = Math.random() > 0.25;
+      
+      addHistoryItem(prediction, randomChance, isAccurate);
+    }
+
+    function updateHistoryList() {
+      const historyList = document.getElementById("historyList");
+      historyList.innerHTML = '';
+      
+      historyItems.forEach(item => {
+        const historyItem = document.createElement('div');
+        historyItem.className = 'history-item';
+        
+        historyItem.innerHTML = `
+          <div class="history-prediction">
+            <span class="prediction-badge ${item.prediction === 'BIG' ? 'prediction-big' : 'prediction-small'}">
+              ${item.prediction}
+            </span>
+            <div>
+              <div>${item.confidence}% Confidence</div>
+              <div class="history-time">${item.timestamp}</div>
+            </div>
+          </div>
+          <div class="history-confidence ${item.isAccurate ? 'stat-big' : 'stat-small'}">
+            ${item.isAccurate ? '✓' : '✗'}
+          </div>
+        `;
+        
+        historyList.appendChild(historyItem);
+      });
+    }
+
+    function updateStats() {
+      document.getElementById("totalPredictions").textContent = stats.totalPredictions;
+      document.getElementById("bigPredictions").textContent = stats.bigPredictions;
+      document.getElementById("smallPredictions").textContent = stats.smallPredictions;
+      
+      const accuracyRate = stats.totalPredictions > 0 
+        ? Math.round((stats.accuratePredictions / stats.totalPredictions) * 100) 
+        : 0;
+      document.getElementById("accuracyRate").textContent = `${accuracyRate}%`;
+    }
+
+    function refreshData() {
+      // Show loading state
+      document.getElementById("prediction").textContent = "REFRESHING...";
+      document.getElementById("confidenceLevel").style.width = `0%`;
+      document.getElementById("chance").textContent = "AI CONFIDENCE: CALCULATING...";
+      
+      // Simulate API call
+      setTimeout(() => {
+        updatePeriodAndTimer();
+      }, 1500);
+    }
+
+    function showPremiumFeatures() {
+      alert('Premium Features:\n\n• Real-time Advanced Analytics\n• Historical Pattern Analysis\n• Custom Prediction Algorithms\n• Priority Support\n• Multi-platform Access\n\nUpgrade now to unlock these features!');
+    }
+
+    function exportData() {
+      alert('Data export functionality would be implemented here.\n\nThis would generate a CSV/PDF report of your prediction history and performance metrics.');
+    }
+  </script>
+</body>
+</html>
